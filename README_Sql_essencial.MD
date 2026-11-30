@@ -575,17 +575,50 @@ LIMIT 10;
 
 ---
 
-## 9. Observações importantes
 
-- Utilize `SELECT *` apenas quando precisar de todas as colunas.
-- Prefira selecionar somente as colunas necessárias.
-- Utilize aliases para deixar os resultados mais compreensíveis.
-- Lembre-se de que `WHERE` vem antes de `GROUP BY`.
-- Utilize `HAVING` para filtrar resultados de agregações.
-- `COUNT(DISTINCT)` é útil para contar clientes, produtos e categorias únicas.
-- Observe os tipos de dados e os formatos de datas.
-- Verifique a documentação do SGBD utilizado, pois algumas funções e sintaxes variam entre MySQL, PostgreSQL e SQL Server.
+# `UNION` e Consolidação de Dados em SQL
 
+O operador `UNION` é utilizado para combinar o conjunto de resultados de duas ou mais consultas `SELECT` em uma única tabela resultante, empilhando as linhas umas abaixo das outras.
 
+---
 
-**Objetivo:** manter uma referência prática para consultas SQL durante estudos e projetos de análise de dados.
+## Como Funciona
+
+Considere duas tabelas distintas que armazenam dados de pessoas relacionadas à empresa:
+
+```sql
+SELECT * 
+FROM Clientes;
+
+SELECT * 
+FROM Funcionarios;
+```
+
+---
+
+## Exemplo Prático
+
+Para listar o nome e o e-mail de todos os clientes e funcionários em uma única tabela consolidada, podemos utilizar o `UNION`:
+
+```sql
+SELECT nome, email, 'cliente' AS tipo
+FROM Clientes
+
+UNION
+
+SELECT nome, email, 'funcionario' AS tipo
+FROM Funcionarios;
+```
+
+> **Nota:** No exemplo acima, criamos uma coluna literal chamada `tipo` para identificar a origem de cada registro (`cliente` ou `funcionario`) após a unificação.
+
+---
+
+## Regras Principais do `UNION`
+
+Para que a operação funcione corretamente sem erros de sintaxe ou estrutura, observe as seguintes regras:
+
+1. **Quantidade de Colunas:** Todas as consultas `SELECT` envolvidas devem retornar exatamente o mesmo número de colunas.
+2. **Estrutura Definida pela Primeira Consulta:** Os nomes das colunas e os tipos de dados da tabela final são determinados pela primeira instrução `SELECT`.
+3. **Compatibilidade de Tipos:** As colunas correspondentes em cada `SELECT` devem possuir tipos de dados compatíveis entre si (por exemplo, texto com texto, número com número) e estar na mesma ordem.
+4. **Remoção de Duplicatas:** Por padrão, o `UNION` remove linhas duplicadas. Caso queira manter todos os registros (incluindo repetidos), utilize `UNION ALL`.
