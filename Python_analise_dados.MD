@@ -97,3 +97,17 @@ caminho_cupons = 'caminho/para/o/arquivo/amostra_cupons.csv'
 # Carregar o DataFrame usando a variável
 df = pd.read_csv(caminho_cupons)
 ```
+# Estrutura de Projetos de Análise de Dados
+
+Uma boa organização de diretórios facilita a manutenção, a reprodutibilidade e o compartilhamento da análise. Dentro da pasta raiz do projeto, recomenda-se a seguinte estrutura:
+
+```text
+projeto_analise/
+├── dados/
+│   ├── brutos/          # Arquivos originais sem nenhuma alteração
+│   └── tratados/        # Dados limpos e prontos para análise
+├── notebooks/           # Jupyter Notebooks com explorações, comandos e scripts
+├── src/                 # Scripts Python (.py) com funções reutilizáveis
+├── saidas/              # Gráficos, tabelas exportadas e relatórios finais
+├── README.md            # Documentação do projeto e instruções de execução
+└── requirements.txt     # Lista de bibliotecas e dependências utilizadas
